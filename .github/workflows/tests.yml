@@ -39,6 +39,8 @@ jobs:
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         json-path: tmp/rspec_results.json
+        # A pull request from a fork gets a read-only token, which can't comment.
+        comment: ${{ !github.event.pull_request.head.repo.fork }}
       if: always()
   publish:
     name: Release
